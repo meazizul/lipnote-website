@@ -35,9 +35,9 @@
 <main id="main" class="page">
   <div class="narrow">
     <h1>Privacy</h1>
-    <p class="updated">Last updated 25 December 2026</p>
+    <p class="updated">Last updated 26 December 2026</p>
 
-    <p>Lipnote is built so that there is very little to say here. The short version: your voice is turned into text on your Mac, and Lipnote has no servers that receive your recordings, your text or anything about you.</p>
+    <p>Lipnote is built so that there is very little to say here. The short version: your voice is turned into text on your own Mac, iPhone or iPad, and Lipnote has no servers that receive your recordings, your text or anything about you.</p>
 
     <h2>What stays on your Mac</h2>
     <ul>
@@ -72,6 +72,23 @@
     </ul>
     <p>You can withdraw either in System Settings, under Privacy &amp; Security.</p>
 
+    <h2 id="iphone">Lipnote for iPhone and iPad</h2>
+    <p>The iPhone and iPad app is in testing. Everything above about the Mac applies to it in the same spirit, with these differences.</p>
+    <ul>
+      <li><strong>Your voice.</strong> Audio is recorded only while you dictate, and it is turned into text by a speech model running on your iPhone or iPad. It is never uploaded. The iPhone and iPad app has no cloud speech option.</li>
+      <li><strong>The Lipnote Keyboard and Full Access.</strong> iOS does not let any keyboard use the microphone. So the keyboard asks the Lipnote app to listen, and the app hands the text back. Allow Full Access is the permission iOS requires for that exchange between the keyboard and its own app. The keyboard does not record or store what you type, and it never uses the internet. Typing works without Full Access; dictation does not.</li>
+      <li><strong>Keyboard sessions.</strong> While a keyboard session is open, the app keeps the microphone ready in the background and iOS shows its microphone indicator. Sound is thrown away unless you are dictating. The session ends by itself after three minutes without dictation, or when you end it in the app.</li>
+      <li><strong>Your history, recordings and settings.</strong> Stored inside the app on your device only. You can choose how long history is kept, turn recordings off, or delete everything from the History screen. Deleting the app deletes all of it.</li>
+      <li><strong>Speech models.</strong> A model is downloaded from Hugging Face only after you choose it and confirm; the app shows its size first. As with any download, Hugging Face sees your IP address.</li>
+      <li><strong>AI cleanup, only if you allow it.</strong> The app asks before any text is sent and names who will receive it. Once you allow it, the text of a dictation, the words in your dictionary and the mode's style instructions are sent to the provider you chose, under your own API key, when a mode polishes with AI or you ask for an email. Audio is never sent. You can withdraw the permission in Settings at any time, and the app asks again if you change the provider.</li>
+      <li><strong>API keys.</strong> Stored in the Keychain on your device, and never included when you export your settings.</li>
+      <li><strong>Nothing is collected.</strong> The app has no account, no analytics, no advertising and no tracking, and it sends nothing to Lipnote.</li>
+    </ul>
+    <p>The app asks for the <strong>microphone</strong>, and the keyboard asks for <strong>Full Access</strong>. If you point AI cleanup at a server on your own network, iOS also asks for <strong>local network</strong> access. You can withdraw any of them in the Settings app.</p>
+
+    <h2 id="contact">Questions and deletion</h2>
+    <p>The Lipnote apps keep what you dictate on your own device, so deleting it there, or deleting the app, removes it. To ask a question about privacy, or to ask for anything held about you to be deleted, write to <a href="mailto:meazizul.ai@gmail.com"><span class="contact-address">meazizul.ai@gmail.com</span></a>.</p>
+
     <h2>This website</h2>
     <p>This site sets no cookies and loads no trackers, analytics or third-party scripts. The company that hosts it keeps ordinary server logs, such as IP addresses and the pages requested, as every web host does.</p>
 
@@ -86,6 +103,7 @@
       <a href="./#features">Features</a>
       <a href="privacy.html">Privacy</a>
       <a href="credits.html">Credits</a>
+      <a href="mailto:meazizul.ai@gmail.com">Contact</a>
       <a href="download.html">Download</a>
     </nav>
     <p class="legal">© 2026 Lipnote. Mac and macOS are trademarks of Apple Inc. Claude is a trademark of Anthropic. Lipnote is not affiliated with either.</p>
