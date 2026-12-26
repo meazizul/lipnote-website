@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lipnote: free speech to text and dictation app for Mac</title>
+  <meta name="description" content="Lipnote is a free speech-to-text app for Mac. Hold a key, speak, and your words are typed into any app. Works offline, with voice editing and AI cleanup.">
+  <meta name="theme-color" content="#fffaf6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#131015" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lipnote.app/">
+  <meta property="og:title" content="Lipnote: free speech to text and dictation app for Mac">
+  <meta property="og:site_name" content="Lipnote">
+  <meta property="og:description" content="Hold a key, speak, and your words appear in any app. Recognised on your Mac.">
+  <meta property="og:image" content="https://lipnote.app/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lipnote: free speech to text and dictation app for Mac">
+  <meta name="twitter:description" content="Hold a key, speak, and your words appear in any app. Recognised on your Mac.">
+  <link rel="canonical" href="https://lipnote.app/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Lipnote", "description": "Free speech-to-text and dictation app for the Mac. Hold a key, speak, and your words are typed into any app. Speech is recognised on the Mac itself.", "applicationCategory": "ProductivityApplication", "applicationSubCategory": "Dictation and speech-to-text", "operatingSystem": "macOS 14 or later (Apple silicon)", "softwareVersion": "0.1.0", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["Dictation into any Mac app", "On-device speech recognition with Parakeet and Whisper models", "Personal dictionary and replacements", "AI cleanup with your own key or a local model", "Edit selected text by voice", "Emails written from what you say", "Translation to English while dictating", "File transcription with speaker labels and subtitles"], "url": "https://lipnote.app/", "image": "https://lipnote.app/assets/icon-512.png"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Lipnote really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is free to download and use, with no subscription, no trial and no account. The optional AI cleanup can use a paid AI provider with your own key; that provider bills you, not Lipnote."}}, {"@type": "Question", "name": "Is Lipnote really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. There is no account, no trial period and no limit on how much you dictate. A paid plan with extras may come later; if it does, it will be announced here first."}}, {"@type": "Question", "name": "Which Macs does it run on?", "acceptedAnswer": {"@type": "Answer", "text": "Macs with Apple silicon (M1 or newer) running macOS 14 Sonoma or later. Intel Macs are not supported."}}, {"@type": "Question", "name": "Does it need the internet?", "acceptedAnswer": {"@type": "Answer", "text": "Only to download a speech model, once. After that, dictation works with no connection. AI cleanup, editing by voice and cloud speech need a connection if you turn them on with an online provider."}}, {"@type": "Question", "name": "Can I use a cloud speech model instead?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if you want to. Add your own key for a service that speaks the OpenAI transcription format (OpenAI and Groq are built in as presets) or for ElevenLabs. Your recordings then go to that service and it bills you. If it cannot be reached, Lipnote falls back to the model on your Mac."}}, {"@type": "Question", "name": "Why does it ask for Microphone and Accessibility access?", "acceptedAnswer": {"@type": "Answer", "text": "Microphone access lets it hear you, and only while you are dictating. Accessibility access is how macOS lets an app notice the dictation key while you are in another app and type the text there for you."}}, {"@type": "Question", "name": "How accurate is it?", "acceptedAnswer": {"@type": "Answer", "text": "Very good, and not perfect; no dictation is. Accuracy depends on your microphone, the room and the words you use. Adding names and jargon to the dictionary helps a lot, and AI cleanup catches many of the mistakes that are left."}}, {"@type": "Question", "name": "Which languages does it understand?", "acceptedAnswer": {"@type": "Answer", "text": "The Parakeet models cover English and 24 other European languages. The Whisper models cover 99 languages. You choose the model and the language in the app."}}, {"@type": "Question", "name": "Where is my data, and how do I remove Lipnote?", "acceptedAnswer": {"@type": "Answer", "text": "Everything is in one folder: ~/Library/Application Support/Lipnote. To remove Lipnote completely, quit it, move the app to the Trash and delete that folder."}}, {"@type": "Question", "name": "Is there a Windows or iPhone version?", "acceptedAnswer": {"@type": "Answer", "text": "Not yet. Lipnote is a Mac app for now."}}, {"@type": "Question", "name": "How do I update?", "acceptedAnswer": {"@type": "Answer", "text": "Download the newest version from this page and drag it into Applications, replacing the old one. Your settings and history are kept."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Lipnote home">
+      <img src="assets/logo-mark.svg" alt="" width="34" height="34">Lipnote
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <a class="button primary small" href="download.html">Download</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Free for Mac</span>
+      <h1>Say it.<br>Lipnote types it.</h1>
+      <p class="lede">Lipnote is free speech-to-text for the Mac. Hold a key, talk, and let go: your words appear in whatever app you are using. Speech is recognised on your Mac, so your voice stays with you.</p>
+      <div class="cta">
+        <a class="button primary" href="download.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19.5h14"/></svg>
+          Download for Mac
+        </a>
+        <a class="button ghost" href="#how">See how it works</a>
+      </div>
+      <p class="fineprint">Free. Version 0.1.0. Needs macOS 14 or later on a Mac with Apple silicon.</p>
+    </div>
+
+    <div class="demo" aria-hidden="true">
+      <div class="window">
+        <div class="window-bar"><span class="dots"><i></i><i></i><i></i></span><span class="window-title">New message</span></div>
+        <div class="window-body">
+          <p class="meta">To: the team</p>
+          <div id="demo-lines"><p>Thanks for the update. I read the proposal this morning and I think the plan is good.</p></div>
+          <p><span class="caret"></span></p>
+        </div>
+      </div>
+      <div class="pill" id="demo-pill" data-state="recording">
+        <span class="rec"></span>
+        <span class="bars" id="demo-bars"><i style="height:8px"></i><i style="height:14px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:22px"></i><i style="height:16px"></i><i style="height:9px"></i><i style="height:18px"></i><i style="height:23px"></i><i style="height:13px"></i><i style="height:19px"></i><i style="height:10px"></i><i style="height:15px"></i><i style="height:7px"></i></span>
+        <span class="time" id="demo-time">0:02</span>
+        <span class="working">Transcribing…</span>
+      </div>
+      <div class="keycap" id="demo-key" data-down="true">⌥<small>option</small></div>
+    </div>
+    <p class="sr-only">Illustration: while the Option key is held, Lipnote shows a small recording indicator. When the key is released, the spoken sentence appears in the message being written.</p>
+  </div>
+</section>
+
+<div class="facts">
+  <div class="wrap">
+    <ul>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/></svg>Runs on your Mac</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>Works in the app you are in</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4M4 4l16 16"/></svg>No account, no sign-in</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.4-7.5-10.1A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.8c0 5.7-7.5 10.1-7.5 10.1Z"/></svg>Free</li>
+    </ul>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Features</span>
+      <h2>Typing, without the typing.</h2>
+      <p>Lipnote sits in your menu bar and stays out of the way until you hold the dictation key.</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5.5h14M5 10h14M5 14.5h8"/><path d="M17.5 13.5v6"/></svg></div>
+        <h3>Text lands at your cursor</h3>
+        <p>Email, chat, documents, the browser: Lipnote puts the text where you were already typing. No copying from another window.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5 13.5h6L10.5 21l8-10.5h-6L13 3Z"/></svg></div>
+        <h3>Fast</h3>
+        <p>On Apple silicon a sentence is ready a fraction of a second after you stop talking. There is no upload to wait for.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M4 12h16M4 17h7"/><path d="m16 5.5 2 2 3-3.5"/></svg></div>
+        <h3>Tidies what you said</h3>
+        <p>Drops the "um" and "uh", collapses stuttered words, and fixes capitals and spacing, so the text reads like you wrote it.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 4.5h11a2 2 0 0 1 2 2v13l-3-2-2.5 2-2.5-2-2.5 2-2.5-2V6.5a2 2 0 0 1 2-2Z"/><path d="M9 9h6M9 12.5h4"/></svg></div>
+        <h3>Learns your words</h3>
+        <p>Add names, products and jargon to your dictionary. Lipnote passes them to the speech model as a hint and corrects near misses afterwards.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13m0 0-3.5-3.5M17 8l-3.5 3.5M20 16H7m0 0 3.5-3.5M7 16l3.5 3.5"/></svg></div>
+        <h3>Replacements</h3>
+        <p>Say a short phrase, get something longer typed: "my email" becomes your address, "sign off" becomes your signature.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 8.5 4.5L12 12.5 3.5 8 12 3.5Z"/><path d="m3.5 12 8.5 4.5 8.5-4.5M3.5 16l8.5 4.5 8.5-4.5"/></svg></div>
+        <h3>A mode for each app</h3>
+        <p>Have Lipnote press Return for you in a chat app, leave capitals alone in a terminal, or use a different speech model for a particular app.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9l-5.5-5.5Z"/><path d="M13.5 3.5V9H19M9 15.5v-2m3 3.5v-5m3 3.5v-2"/></svg></div>
+        <h3>Transcribe files</h3>
+        <p>Drop in a voice memo, an interview or a video and get the text. Lipnote can label who is speaking and save subtitles. Files are always processed on your Mac.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></div>
+        <h3>History you can search</h3>
+        <p>Every dictation is kept with its recording, if you want it to be. Find an old one, copy it, or run it again through a different model.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6.5" width="18" height="11" rx="2.5"/><path d="M7 10.5h.01M10.5 10.5h.01M14 10.5h.01M17.5 10.5h.01M8 14h8"/></svg></div>
+        <h3>Your key, your way</h3>
+        <p>Right Option by default. Hold it to talk, or tap once to keep it listening and tap again to finish. Pick another key or your own shortcut.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9M4 10.5h6M4 15h4"/><path d="m12.5 18.5.8-3.3 6.4-6.4a1.7 1.7 0 0 1 2.4 2.4l-6.4 6.4-3.2.9Z"/></svg></div>
+        <h3>Edit by voice</h3>
+        <p>Select some text, hold a second shortcut and say what to change: "make this shorter", "fix the grammar". Works with the AI provider you set up.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.7 5.4 3.7 8.5S14.5 17.9 12 20.5C9.5 17.9 8.3 15.1 8.3 12S9.5 6.1 12 3.5Z"/></svg></div>
+        <h3>Speak your language, type English</h3>
+        <p>Turn on translation for a mode and talk in your own language. A Whisper model on your Mac types it in English.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="5"/><path d="M8 11v2M11 10v4M14 11v2M17 11.5v1"/></svg></div>
+        <h3>See it as you say it</h3>
+        <p>The recording indicator shows your words while you are still talking. Choose a pill, a tab under the notch or a small badge.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="steps-section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">How it works</span>
+      <h2>Three seconds to learn.</h2>
+    </div>
+    <ol class="steps">
+      <li>
+        <h3>Hold the key</h3>
+        <p>Put your cursor where the text should go and hold <kbd>Right Option ⌥</kbd>. A small indicator shows that Lipnote is listening.</p>
+      </li>
+      <li>
+        <h3>Talk normally</h3>
+        <p>Speak the way you would to a person. You do not need to say the punctuation or slow down.</p>
+      </li>
+      <li>
+        <h3>Let go</h3>
+        <p>The text appears at your cursor. Changed your mind while speaking? Press <kbd>Esc</kbd> and nothing is typed.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="app">
+  <div class="wrap split">
+    <div>
+      <span class="kicker">The app</span>
+      <h2>Everything in one small window.</h2>
+      <p class="body">Most of the time you will not open it. When you do, your history, dictionary, replacements, modes and speech models are each one click away.</p>
+      <ul class="checks">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><div><strong>Lives in the menu bar.</strong> <span>No Dock icon taking up space.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><div><strong>Your clipboard is put back.</strong> <span>Whatever you had copied is still there after Lipnote types.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><div><strong>Opens at login, if you like.</strong> <span>One switch in Settings.</span></div></li>
+      </ul>
+    </div>
+    <div class="window" role="img" aria-label="Illustration of the Lipnote window: a sidebar with Home, History, Transcribe File, Dictionary, Replacements, Modes, Speech Models and Settings, and a home screen showing words dictated and recent dictations.">
+      <div class="app" aria-hidden="true">
+        <div class="app-side">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="on">Home</span><span>History</span><span>Transcribe File</span>
+          <b>Accuracy</b>
+          <span>Dictionary</span><span>Replacements</span><span>Modes</span>
+          <b>Setup</b>
+          <span>Speech Models</span><span>Settings</span>
+        </div>
+        <div class="app-main">
+          <h4>Hold Right Option (⌥) and speak</h4>
+          <p class="sub">Using Parakeet Ultra, on this Mac. Press Escape while recording to cancel.</p>
+          <div class="stats">
+            <div><strong>12,480</strong><small>words dictated</small></div>
+            <div><strong>220 min</strong><small>saved versus typing</small></div>
+            <div><strong>142</strong><small>words per minute</small></div>
+          </div>
+          <p class="label">Recent</p>
+          <ul class="recent">
+            <li>Could we move the review to Thursday afternoon? I am out on Wednesday.<small>Today at 2:18 PM · Mail · 6s</small></li>
+            <li>Add a note to the release checklist: test on a clean Mac before we publish.<small>Today at 11:02 AM · Notes · 7s</small></li>
+            <li>Sounds good, see you at ten thirty.<small>Yesterday at 4:47 PM · Messages · 3s</small></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="privacy" class="steps-section">
+  <div class="wrap split flip">
+    <div>
+      <span class="kicker">Privacy</span>
+      <h2>Your voice stays on your Mac.</h2>
+      <p class="body">Lipnote does the speech recognition itself, using models that run on your Mac. There is no Lipnote server for your recordings to go to.</p>
+      <ul class="checks">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><div><strong>No account and no tracking.</strong> <span>The app has no sign-in, no analytics and no ads.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><div><strong>Works offline.</strong> <span>The internet is needed once, to download a speech model. After that you can dictate on a plane.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><div><strong>Your history is a folder you own.</strong> <span>Recordings and text are stored on your Mac. Delete them whenever you want, or turn saving off.</span></div></li>
+      </ul>
+      <p class="note">Two things are optional and off until you turn them on: <a href="#ai">AI cleanup and editing by voice</a> send text to a provider you choose, and cloud speech sends your recordings to a speech service you choose, with your own key. <a href="privacy.html">Read the privacy policy</a>.</p>
+    </div>
+    <div class="compare">
+      <figure>
+        <figcaption>What was said</figcaption>
+        <p><del>Um,</del> so I <del>I</del> think the <del>the</del> plan is good. <del>Uh,</del> we can ship.</p>
+      </figure>
+      <figure class="after">
+        <figcaption>What Lipnote types</figcaption>
+        <p>So I think the plan is good. We can ship.</p>
+      </figure>
+      <p class="note">The built-in tidy-up happens on your Mac too. You can switch any part of it off.</p>
+    </div>
+  </div>
+</section>
+
+<section id="ai">
+  <div class="wrap split">
+    <div>
+      <span class="kicker">Optional</span>
+      <h2>A second pass by AI, if you want one.</h2>
+      <p class="body">Speech models sometimes pick a word that sounds right and means nothing. Turn on AI cleanup and a language model reads the sentence the way a person would, and repairs the words that were misheard.</p>
+      <ul class="checks">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><div><strong>Bring your own key, or stay local.</strong> <span>Use Claude with your own API key, or a model running on your Mac through Ollama or LM Studio.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><div><strong>Two listeners are better than one.</strong> <span>A second speech model can transcribe the same recording. Two engines rarely mishear the same word, so the AI compares them.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><div><strong>Ask for an email.</strong> <span>Start with "Write an email to Dana saying…" and talk it through. Lipnote types a finished, professional email.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><div><strong>Edit what you already wrote.</strong> <span>Select text in any app, hold the edit shortcut and say what to change. The selection is replaced with the result.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><div><strong>Text only, never audio.</strong> <span>Lipnote tells you exactly what is sent, and nothing is sent until you turn it on.</span></div></li>
+      </ul>
+    </div>
+    <div class="compare">
+      <figure>
+        <figcaption>Heard by the speech model</figcaption>
+        <p>Please send the <mark>male</mark> to the client by Friday, and <mark>bare</mark> in mind the office is closed on Monday.</p>
+      </figure>
+      <figure class="after">
+        <figcaption>After AI cleanup</figcaption>
+        <p>Please send the <mark>mail</mark> to the client by Friday, and <mark>bear</mark> in mind the office is closed on Monday.</p>
+      </figure>
+      <p class="note">An example of the kind of repair it makes. If you use a paid AI provider, they bill you for it directly.</p>
+    </div>
+  </div>
+</section>
+
+<section id="models" class="steps-section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Speech models</span>
+      <h2>Pick the ears that suit you.</h2>
+      <p>Lipnote downloads the model you choose the first time you use it. Switch or delete models in the app whenever you like.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Model</th><th scope="col">Good for</th><th scope="col">Languages</th><th scope="col">Download</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Parakeet v3 <span class="tag">Start here</span></th><td>Fast and accurate everyday dictation.</td><td>25 European languages</td><td>470 MB</td></tr>
+          <tr><th scope="row">Parakeet Ultra</th><td>A further-trained Parakeet v3, at the same speed.</td><td>25 European languages</td><td>600 MB</td></tr>
+          <tr><th scope="row">Parakeet v2</th><td>English only, with slightly better recall on English.</td><td>English</td><td>480 MB</td></tr>
+          <tr><th scope="row">Whisper Large v3 Turbo</th><td>Accents and many more languages.</td><td>99 languages</td><td>632 MB</td></tr>
+          <tr><th scope="row">Whisper Large v3</th><td>Difficult audio and long files. Slower.</td><td>99 languages</td><td>947 MB</td></tr>
+          <tr><th scope="row">Whisper Small</th><td>Small and light. Noticeably less accurate.</td><td>99 languages</td><td>216 MB</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Parakeet is made by NVIDIA and Whisper by OpenAI. Both are open models that Lipnote runs on your Mac. <a href="credits.html">Credits and licences</a>.</p>
+  </div>
+</section>
+
+<section id="faq" class="faq">
+  <div class="narrow">
+    <div class="section-head">
+      <span class="kicker">Questions</span>
+      <h2>Good to know.</h2>
+    </div>
+    <details>
+      <summary>Is Lipnote really free?</summary>
+      <p>Yes. It is free to download and use, with no subscription, no trial and no account. The optional AI cleanup can use a paid AI provider with your own key; that provider bills you, not Lipnote.</p>
+    </details>
+    <details>
+      <summary>Is Lipnote really free?</summary>
+      <p>Yes. There is no account, no trial period and no limit on how much you dictate. A paid plan with extras may come later; if it does, it will be announced here first.</p>
+    </details>
+    <details>
+      <summary>Which Macs does it run on?</summary>
+      <p>Macs with Apple silicon (M1 or newer) running macOS 14 Sonoma or later. Intel Macs are not supported.</p>
+    </details>
+    <details>
+      <summary>Does it need the internet?</summary>
+      <p>Only to download a speech model, once. After that, dictation works with no connection. AI cleanup, editing by voice and cloud speech need a connection if you turn them on with an online provider.</p>
+    </details>
+    <details>
+      <summary>Can I use a cloud speech model instead?</summary>
+      <p>Yes, if you want to. Add your own key for a service that speaks the OpenAI transcription format (OpenAI and Groq are built in as presets) or for ElevenLabs. Your recordings then go to that service and it bills you. If it cannot be reached, Lipnote falls back to the model on your Mac.</p>
+    </details>
+    <details>
+      <summary>Why does it ask for Microphone and Accessibility access?</summary>
+      <p>Microphone access lets it hear you, and only while you are dictating. Accessibility access is how macOS lets an app notice the dictation key while you are in another app and type the text there for you.</p>
+    </details>
+    <details>
+      <summary>How accurate is it?</summary>
+      <p>Very good, and not perfect; no dictation is. Accuracy depends on your microphone, the room and the words you use. Adding names and jargon to the dictionary helps a lot, and AI cleanup catches many of the mistakes that are left.</p>
+    </details>
+    <details>
+      <summary>Which languages does it understand?</summary>
+      <p>The Parakeet models cover English and 24 other European languages. The Whisper models cover 99 languages. You choose the model and the language in the app.</p>
+    </details>
+    <details>
+      <summary>Where is my data, and how do I remove Lipnote?</summary>
+      <p>Everything is in one folder: <code>~/Library/Application Support/Lipnote</code>. To remove Lipnote completely, quit it, move the app to the Trash and delete that folder.</p>
+    </details>
+    <details>
+      <summary>Is there a Windows or iPhone version?</summary>
+      <p>Not yet. Lipnote is a Mac app for now.</p>
+    </details>
+    <details>
+      <summary>How do I update?</summary>
+      <p>Download the newest version from this page and drag it into Applications, replacing the old one. Your settings and history are kept.</p>
+    </details>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <div class="narrow">
+    <div class="section-head">
+      <span class="kicker">About</span>
+      <h2>Made by one person who uses it every day.</h2>
+    </div>
+    <p>I built Lipnote for myself, because I talk faster than I type and wanted dictation that runs on my own Mac. I use it all day, so when something is wrong I usually notice first.</p>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <div class="panel">
+      <img src="assets/logo-mark.svg" alt="" width="76" height="76">
+      <h2>Give your hands a rest.</h2>
+      <p>Download Lipnote, hold Right Option, and say the next thing you were going to type.</p>
+      <a class="button" href="download.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19.5h14"/></svg>
+        Download for Mac
+      </a>
+      <p class="fineprint">Free. macOS 14 or later, Apple silicon.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/logo-mark.svg" alt="" width="34" height="34">Lipnote</a>
+    <nav aria-label="Footer">
+      <a href="#features">Features</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="credits.html">Credits</a>
+      <a href="download.html">Download</a>
+    </nav>
+    <p class="legal">© 2026 Lipnote. Mac and macOS are trademarks of Apple Inc. Claude is a trademark of Anthropic. Lipnote is not affiliated with either.</p>
+  </div>
+</footer>
+
+<script src="script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Lipnote">
+  <defs>
+    <linearGradient id="lipnote-tile" x1="0.12" y1="0" x2="0.88" y2="1">
+      <stop offset="0" stop-color="#FF8A5F"/>
+      <stop offset="1" stop-color="#DB2F6B"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#lipnote-tile)"/>
+  <g transform="translate(256 262) scale(1.1) translate(-256 -262)">
+    <path fill="#fff" d="M86 258c37-39 77-79 116-74 23 3 38 20 54 20s31-17 54-20c39-5 79 35 116 74-34 53-103 92-170 92S120 311 86 258Z"/>
+    <g fill="url(#lipnote-tile)">
+      <rect x="156" y="250" width="24" height="28" rx="12"/>
+      <rect x="200" y="232" width="24" height="64" rx="12"/>
+      <rect x="244" y="214" width="24" height="100" rx="12"/>
+      <rect x="288" y="232" width="24" height="64" rx="12"/>
+      <rect x="332" y="250" width="24" height="28" rx="12"/>
+    </g>
+  </g>
+</svg>

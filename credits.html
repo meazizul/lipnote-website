@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Credits: Lipnote</title>
+  <meta name="description" content="The open models and libraries Lipnote is built on, and their licences.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lipnote.app/credits.html">
+  <meta property="og:site_name" content="Lipnote">
+  <meta property="og:title" content="Credits: Lipnote">
+  <meta property="og:description" content="The open models and libraries Lipnote is built on, and their licences.">
+  <meta property="og:image" content="https://lipnote.app/assets/og.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://lipnote.app/credits.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Lipnote home"><img src="assets/logo-mark.svg" alt="" width="34" height="34">Lipnote</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="./#features">Features</a>
+      <a href="./#how">How it works</a>
+      <a href="./#privacy">Privacy</a>
+      <a href="./#faq">Questions</a>
+    </nav>
+    <a class="button primary small" href="download.html">Download</a>
+  </div>
+</header>
+<main id="main" class="page">
+  <div class="narrow">
+    <h1>Credits</h1>
+    <p class="updated">Lipnote stands on open work by other people. Thank you.</p>
+
+    <h2>Speech models</h2>
+    <ul>
+      <li><strong>Parakeet TDT 0.6B v2 and v3</strong> by NVIDIA, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Converted to Core ML by FluidInference.</li>
+      <li><strong>Parakeet Ultra</strong>, published by FluidInference, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
+      <li><strong>Whisper</strong> by OpenAI, MIT licence. Converted to Core ML by Argmax.</li>
+      <li><strong>Speaker detection</strong>, used only when you ask for speaker labels: Core ML models published by FluidInference (<code>speaker-diarization-coreml</code>), derived from <code>pyannote/speaker-diarization-community-1</code> by pyannote. See the model pages for their licence terms.</li>
+    </ul>
+
+    <h2>Libraries</h2>
+    <ul>
+      <li><strong>FluidAudio</strong> by FluidInference, Apache 2.0 licence. Runs the Parakeet models.</li>
+      <li><strong>WhisperKit</strong> by Argmax, MIT licence. Runs the Whisper models.</li>
+    </ul>
+
+    <p>The models are downloaded from Hugging Face the first time you choose them and run entirely on your Mac.</p>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/logo-mark.svg" alt="" width="34" height="34">Lipnote</a>
+    <nav aria-label="Footer">
+      <a href="./#features">Features</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="credits.html">Credits</a>
+      <a href="download.html">Download</a>
+    </nav>
+    <p class="legal">© 2026 Lipnote. Mac and macOS are trademarks of Apple Inc. Claude is a trademark of Anthropic. Lipnote is not affiliated with either.</p>
+  </div>
+</footer>
+</body>
+</html>

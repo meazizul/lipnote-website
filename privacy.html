@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy: Lipnote</title>
+  <meta name="description" content="What Lipnote does and does not do with your voice, your text and your data.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lipnote.app/privacy.html">
+  <meta property="og:site_name" content="Lipnote">
+  <meta property="og:title" content="Privacy: Lipnote">
+  <meta property="og:description" content="What Lipnote does and does not do with your voice, your text and your data.">
+  <meta property="og:image" content="https://lipnote.app/assets/og.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://lipnote.app/privacy.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Lipnote home"><img src="assets/logo-mark.svg" alt="" width="34" height="34">Lipnote</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="./#features">Features</a>
+      <a href="./#how">How it works</a>
+      <a href="./#privacy">Privacy</a>
+      <a href="./#faq">Questions</a>
+    </nav>
+    <a class="button primary small" href="download.html">Download</a>
+  </div>
+</header>
+<main id="main" class="page">
+  <div class="narrow">
+    <h1>Privacy</h1>
+    <p class="updated">Last updated 25 December 2026</p>
+
+    <p>Lipnote is built so that there is very little to say here. The short version: your voice is turned into text on your Mac, and Lipnote has no servers that receive your recordings, your text or anything about you.</p>
+
+    <h2>What stays on your Mac</h2>
+    <ul>
+      <li><strong>Your voice.</strong> Audio from your microphone is recorded only while you are dictating, and it is transcribed by a speech model running on your Mac, unless you turn on cloud speech (below).</li>
+      <li><strong>Your history.</strong> Dictations, and their recordings if you keep them, are saved in <code>~/Library/Application Support/Lipnote</code>. You can turn recordings off, set how long history is kept, or delete it at any time.</li>
+      <li><strong>Your settings, dictionary and replacements.</strong> Stored in the same folder.</li>
+      <li><strong>Files you transcribe.</strong> Audio and video files are always transcribed on your Mac, including speaker labels and subtitles.</li>
+      <li><strong>API keys.</strong> If you add a key for AI cleanup or cloud speech, it is stored in the macOS Keychain. Keys are not included when you export your settings.</li>
+    </ul>
+
+    <h2>When Lipnote uses the internet</h2>
+    <ul>
+      <li><strong>Downloading a speech model.</strong> The first time you choose a model, Lipnote downloads it from Hugging Face, where the models are hosted. As with any download, Hugging Face sees your IP address. No information about you or your dictations is sent.</li>
+      <li><strong>AI cleanup, only if you turn it on.</strong> This feature is off by default. When it is on, Lipnote sends text, never audio, to the provider you chose: the transcript of that dictation, the second transcript if cross-check is on, the words in your dictionary, and your last few dictations in the same app for context. If you turn on "Let the AI see the text before my cursor", up to 600 characters that come just before your cursor are sent as well; password fields are never read. If you use Claude, this goes to Anthropic under your own API key and their terms. If you use another online service, it goes to that service under its terms. If you use a model on your own Mac, it does not leave your Mac.</li>
+      <li><strong>Emails on request.</strong> If an AI provider is set up and you begin a dictation with "Write an email…", the text of that dictation and the words in your dictionary are sent to the provider so it can write the email, even in a mode where AI cleanup is off. You can turn this off in Settings.</li>
+      <li><strong>Editing by voice, only when you use it.</strong> When you hold the edit shortcut, Lipnote sends your spoken instruction (as text), the text you selected and the words in your dictionary to the same AI provider. It needs that provider to be set up, and does nothing otherwise.</li>
+      <li><strong>Cloud speech, only if you turn it on.</strong> This feature is off by default. When it is on and you have added your own key, the recording of each dictation, your chosen language and the words in your dictionary are sent to the speech service you chose, under your account and that service's terms. If the service cannot be reached, the model on your Mac is used instead.</li>
+    </ul>
+    <p>That is the complete list.</p>
+
+    <h2>What Lipnote does not do</h2>
+    <ul>
+      <li>No account, sign-in or registration.</li>
+      <li>No analytics, usage tracking or crash reporting.</li>
+      <li>No advertising, and no selling or sharing of data. There is no data to sell.</li>
+    </ul>
+
+    <h2>Permissions</h2>
+    <ul>
+      <li><strong>Microphone</strong>, to hear you while you dictate.</li>
+      <li><strong>Accessibility</strong>, so Lipnote can notice the dictation key while you are in another app and type the text there.</li>
+    </ul>
+    <p>You can withdraw either in System Settings, under Privacy &amp; Security.</p>
+
+    <h2>This website</h2>
+    <p>This site sets no cookies and loads no trackers, analytics or third-party scripts. The company that hosts it keeps ordinary server logs, such as IP addresses and the pages requested, as every web host does.</p>
+
+    <h2>Changes</h2>
+    <p>If this policy changes, the new version will be posted here with a new date.</p>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/logo-mark.svg" alt="" width="34" height="34">Lipnote</a>
+    <nav aria-label="Footer">
+      <a href="./#features">Features</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="credits.html">Credits</a>
+      <a href="download.html">Download</a>
+    </nav>
+    <p class="legal">© 2026 Lipnote. Mac and macOS are trademarks of Apple Inc. Claude is a trademark of Anthropic. Lipnote is not affiliated with either.</p>
+  </div>
+</footer>
+</body>
+</html>
